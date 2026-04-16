@@ -1,17 +1,19 @@
 /**
  * ImageUpload Component
  * Handles soil report image upload and OCR extraction.
+ * Works with or without Gemini API key.
  */
 
 import { useState, useRef } from 'react'
-import { Upload, Loader, CheckCircle, AlertCircle } from 'lucide-react'
+import { Upload, Loader, CheckCircle, AlertCircle, Info } from 'lucide-react'
 import { predictionApi } from '../utils/api'
 import { useTranslation } from 'react-i18next'
 
 export default function ImageUpload({ onExtracted }) {
   const { t } = useTranslation()
   const [loading, setLoading] = useState(false)
-  const [status, setStatus] = useState(null) // 'success' | 'error' | null
+  const [status, setStatus] = useState(null) // 'success' | 'manual' | 'error' | null
+  const [statusMessage, setStatusMessage] = useState('')
   const [preview, setPreview] = useState(null)
   const fileRef = useRef(null)
 
@@ -26,22 +28,38 @@ export default function ImageUpload({ onExtracted }) {
     // Call OCR API
     setLoading(true)
     setStatus(null)
+    setStatusMessage('')
 
     try {
       const response = await predictionApi.extractSoilData(file)
       const data = response.data
 
-      if (data.confidence > 0.3) {
-        onExtracted(data) // Pass extracted values to parent form
+      if (data.confidence > 0.3 && (data.N || data.P || data.K || data.pH)) {
+        // AI successfully extracted values
+        onExtracted(data)
         setStatus('success')
+        setStatusMessage(t('predict.ocr_success') || 'Values extracted successfully!')
+      } else if (data.extraction_notes) {
+        // Offline mode or low confidence - show the message
+        setStatus('manual')
+        setStatusMessage(data.extraction_notes)
       } else {
-        setStatus('error')
+        setStatus('manual')
+        setStatusMessage(t('predict.ocr_manual') || 'Could not extract values. Please enter them manually.')
       }
     } catch (error) {
       setStatus('error')
+      setStatusMessage(t('predict.ocr_error') || 'Upload failed. Please enter values manually.')
     } finally {
       setLoading(false)
     }
+  }
+
+  const resetUpload = () => {
+    setPreview(null)
+    setStatus(null)
+    setStatusMessage('')
+    if (fileRef.current) fileRef.current.value = ''
   }
 
   return (
@@ -60,20 +78,35 @@ export default function ImageUpload({ onExtracted }) {
           {loading && (
             <div className="flex items-center justify-center gap-2 text-krishi-700">
               <Loader className="w-4 h-4 animate-spin" />
-              <span className="text-sm">Extracting soil data...</span>
+              <span className="text-sm">{t('predict.ocr_loading') || 'Analyzing soil report...'}</span>
             </div>
           )}
           {status === 'success' && (
             <div className="flex items-center justify-center gap-2 text-green-700">
               <CheckCircle className="w-4 h-4" />
-              <span className="text-sm">Values extracted successfully!</span>
+              <span className="text-sm">{statusMessage}</span>
+            </div>
+          )}
+          {status === 'manual' && (
+            <div className="flex items-center justify-center gap-2 text-blue-600">
+              <Info className="w-4 h-4" />
+              <span className="text-sm">{statusMessage}</span>
             </div>
           )}
           {status === 'error' && (
             <div className="flex items-center justify-center gap-2 text-red-600">
               <AlertCircle className="w-4 h-4" />
-              <span className="text-sm">Could not extract. Please enter values manually.</span>
+              <span className="text-sm">{statusMessage}</span>
             </div>
+          )}
+          {!loading && (
+            <button
+              type="button"
+              onClick={resetUpload}
+              className="text-xs text-gray-500 underline hover:text-gray-700"
+            >
+              {t('predict.upload_another') || 'Upload another image'}
+            </button>
           )}
         </div>
       ) : (

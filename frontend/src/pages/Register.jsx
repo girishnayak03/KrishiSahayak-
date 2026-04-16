@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext'
+import { useToast } from '../components/Toast'
 import { Loader, Sprout } from 'lucide-react'
 
 const DISTRICTS = [
@@ -16,11 +17,16 @@ export default function Register() {
   const { t } = useTranslation()
   const { register } = useAuth()
   const navigate = useNavigate()
+  const { showToast } = useToast()
   const [form, setForm] = useState({
     name: '', email: '', password: '', phone: '', district: '', preferredLanguage: 'en'
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+
+  const handleChange = (e) => {
+    setForm(p => ({ ...p, [e.target.name]: e.target.value }))
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -28,22 +34,16 @@ export default function Register() {
     setError('')
     try {
       await register(form)
+      showToast(t('auth.register_success') || 'Registration successful!', 'success')
       navigate('/dashboard')
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed. Please try again.')
+      const msg = err.response?.data?.error || err.response?.data?.message || 'Registration failed. Please try again.'
+      setError(msg)
+      showToast(msg, 'error')
     } finally {
       setLoading(false)
     }
   }
-
-  const Field = ({ name, label, type = 'text', required = false }) => (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
-      <input type={type} value={form[name]} onChange={e => setForm(p => ({ ...p, [name]: e.target.value }))}
-        required={required}
-        className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-krishi-500 focus:outline-none text-sm" />
-    </div>
-  )
 
   return (
     <div className="min-h-screen bg-krishi-50 flex items-center justify-center px-4 py-8">
@@ -54,10 +54,26 @@ export default function Register() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Field name="name" label={t('auth.name')} required />
-          <Field name="email" label={t('auth.email')} type="email" required />
-          <Field name="password" label={t('auth.password')} type="password" required />
-          <Field name="phone" label={t('auth.phone')} />
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.name')}</label>
+            <input type="text" name="name" value={form.name} onChange={handleChange}
+              required className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-krishi-500 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.email')}</label>
+            <input type="email" name="email" value={form.email} onChange={handleChange}
+              required className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-krishi-500 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.password')}</label>
+            <input type="password" name="password" value={form.password} onChange={handleChange}
+              required className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-krishi-500 focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.phone')}</label>
+            <input type="text" name="phone" value={form.phone} onChange={handleChange}
+              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-krishi-500 focus:outline-none text-sm" />
+          </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.district')}</label>

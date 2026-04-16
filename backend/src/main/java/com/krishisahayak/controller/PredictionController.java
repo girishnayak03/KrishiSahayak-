@@ -20,33 +20,22 @@ public class PredictionController {
 
     private final PredictionService predictionService;
 
-    /**
-     * POST /api/predict
-     * Get crop recommendations (works with or without login).
-     * If logged in (@AuthenticationPrincipal user ≠ null), saves to history.
-     */
     @PostMapping("/predict")
     public ResponseEntity<Map<String, Object>> predict(
             @Valid @RequestBody PredictionRequest request,
-            @AuthenticationPrincipal User user  // null if not logged in
+            @AuthenticationPrincipal User user
     ) {
-        try {
-            Map<String, Object> result = predictionService.predict(request, user);
-            return ResponseEntity.ok(result);
-        } catch (Exception e) {
-            return ResponseEntity.status(503)
-                    .body(Map.of("detail", "ML service unavailable: " + e.getMessage()));
-        }
+        Map<String, Object> result = predictionService.predict(request, user);
+        return ResponseEntity.ok(result);
     }
 
-    /**
-     * GET /api/predictions/history
-     * Get logged-in user's prediction history (requires JWT).
-     */
     @GetMapping("/predictions/history")
     public ResponseEntity<List<Prediction>> getHistory(
             @AuthenticationPrincipal User user
     ) {
+        if (user == null) {
+            return ResponseEntity.status(401).build();
+        }
         List<Prediction> history = predictionService.getUserHistory(user.getId());
         return ResponseEntity.ok(history);
     }

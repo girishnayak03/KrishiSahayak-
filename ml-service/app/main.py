@@ -12,11 +12,18 @@ Run with: uvicorn app.main:app --reload --port 8000
 
 import os
 import logging
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.routers import predict, chat, ocr
+# Load .env from project root
+from dotenv import load_dotenv
+env_path = Path(__file__).resolve().parent.parent.parent / ".env"
+if env_path.exists():
+    load_dotenv(env_path)
+
+from app.routers import predict, chat, ocr, weather
 
 # ── Configure logging ────────────────────────────────────────────
 logging.basicConfig(
@@ -49,20 +56,21 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",     # Vite dev server
-        "http://localhost:3000",     # Alternative port
-        "http://localhost:80",       # Production nginx
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://localhost:8080",
         os.getenv("FRONTEND_URL", "http://localhost:5173"),
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
 
 # ── Mount routers ────────────────────────────────────────────────
 app.include_router(predict.router, prefix="/api", tags=["Prediction"])
 app.include_router(chat.router, prefix="/api", tags=["Chatbot"])
 app.include_router(ocr.router, prefix="/api", tags=["OCR"])
+app.include_router(weather.router, prefix="/api", tags=["Weather"])
 
 # ── Static files (crop images) ───────────────────────────────────
 images_dir = "static/images"
@@ -82,6 +90,7 @@ async def root():
             "chat": "/api/chat",
             "chat_stream": "/api/chat/stream",
             "ocr": "/api/ocr/extract-soil",
+            "weather": "/api/weather/{district}",
             "districts": "/api/districts",
             "crops": "/api/crops",
             "docs": "/docs",

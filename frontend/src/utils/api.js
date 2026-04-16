@@ -67,6 +67,12 @@ export const predictionApi = {
   },
 };
 
+// ── Weather APIs ─────────────────────────────────────────────────────
+export const weatherApi = {
+  getByDistrict: (district) => mlApi.get(`/api/weather/${encodeURIComponent(district)}`),
+  getByCoords: (latitude, longitude) => mlApi.post('/api/weather/coords', { latitude, longitude }),
+};
+
 // ── Chat APIs ─────────────────────────────────────────────────────
 export const chatApi = {
   // Non-streaming chat
@@ -86,12 +92,16 @@ export const chatApi = {
    * @param {function} onDone - Called when stream ends
    */
   streamMessage: async (data, onChunk, onDone, onError) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout
+
     try {
       const mlUrl = import.meta.env.VITE_ML_SERVICE_URL || 'http://localhost:8000';
       const response = await fetch(`${mlUrl}/api/chat/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
+        signal: controller.signal,
       });
 
       if (!response.ok) {
@@ -132,7 +142,13 @@ export const chatApi = {
 
       onDone?.();
     } catch (error) {
-      onError?.(error.message);
+      if (error.name === 'AbortError') {
+        onError?.('Response timed out. Please try again.');
+      } else {
+        onError?.(error.message);
+      }
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 };

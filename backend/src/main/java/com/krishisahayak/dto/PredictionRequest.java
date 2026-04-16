@@ -1,5 +1,6 @@
 package com.krishisahayak.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
@@ -17,6 +18,7 @@ public class PredictionRequest {
     private Double K;
 
     @DecimalMin("3.0") @DecimalMax("10.0")
+    @JsonAlias({"pH", "ph"})
     private Double ph;
 
     @DecimalMin("5.0") @DecimalMax("50.0")

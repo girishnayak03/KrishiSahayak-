@@ -4,27 +4,23 @@ echo   KrishiSahayak - PostgreSQL Setup
 echo ====================================
 echo.
 
-:: Check if psql is available
-where psql >nul 2>&1
-if errorlevel 1 (
-    echo ERROR: psql not found!
-    echo   Install PostgreSQL from: https://www.postgresql.org/download/windows/
-    echo   Make sure to add PostgreSQL bin folder to PATH during installation.
-    echo   Default path: C:\Program Files\PostgreSQL\15\bin
-    pause
-    exit /b 1
+:: Use PostgreSQL 15 bin path directly (port 5433)
+set "PSQL=psql"
+if exist "C:\Program Files\PostgreSQL\15\bin\psql.exe" (
+    set "PSQL=C:\Program Files\PostgreSQL\15\bin\psql.exe"
 )
 
-echo Checking PostgreSQL connection...
+echo Checking PostgreSQL 15 connection (port 5433)...
 
-:: Try connecting with postgres user (default on Windows EDB installer)
-psql -U postgres -d postgres -c "SELECT 1" >nul 2>&1
+:: Try connecting with postgres user on port 5433
+"%PSQL%" -U postgres -d postgres -p 5433 -c "SELECT 1" >nul 2>&1
 if errorlevel 1 (
     echo ERROR: Cannot connect to PostgreSQL.
-    echo   Make sure PostgreSQL service is running:
+    echo   Make sure PostgreSQL 15 service is running:
     echo   1. Open Services (Win+R, type services.msc)
     echo   2. Find "postgresql-x64-15" and Start it
     echo   Or run: net start postgresql-x64-15
+    echo   Note: PostgreSQL 15 runs on port 5433
     pause
     exit /b 1
 )
@@ -32,25 +28,25 @@ echo   PostgreSQL is running!
 
 echo.
 echo Creating database user 'krishiuser'...
-psql -U postgres -d postgres -tAc "SELECT 1 FROM pg_roles WHERE rolname='krishiuser'" | findstr "1" >nul 2>&1
+"%PSQL%" -U postgres -d postgres -p 5433 -tAc "SELECT 1 FROM pg_roles WHERE rolname='krishiuser'" | findstr "1" >nul 2>&1
 if not errorlevel 1 (
     echo   User 'krishiuser' already exists.
 ) else (
-    psql -U postgres -d postgres -c "CREATE USER krishiuser WITH PASSWORD 'krishi123';"
+    "%PSQL%" -U postgres -d postgres -p 5433 -c "CREATE USER krishiuser WITH PASSWORD 'krishi123';"
     echo   User created.
 )
 
 echo.
 echo Creating database 'krishisahayak'...
-psql -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='krishisahayak'" | findstr "1" >nul 2>&1
+"%PSQL%" -U postgres -d postgres -p 5433 -tAc "SELECT 1 FROM pg_database WHERE datname='krishisahayak'" | findstr "1" >nul 2>&1
 if not errorlevel 1 (
     echo   Database 'krishisahayak' already exists.
 ) else (
-    psql -U postgres -d postgres -c "CREATE DATABASE krishisahayak OWNER krishiuser;"
+    "%PSQL%" -U postgres -d postgres -p 5433 -c "CREATE DATABASE krishisahayak OWNER krishiuser;"
     echo   Database created.
 )
 
-psql -U postgres -d postgres -c "GRANT ALL PRIVILEGES ON DATABASE krishisahayak TO krishiuser;" >nul 2>&1
+"%PSQL%" -U postgres -d postgres -p 5433 -c "GRANT ALL PRIVILEGES ON DATABASE krishisahayak TO krishiuser;" >nul 2>&1
 
 echo.
 echo ====================================

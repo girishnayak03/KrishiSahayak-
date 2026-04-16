@@ -1,17 +1,11 @@
 /**
  * VoiceInput Component
- * ====================
  * Uses browser's Web Speech API for voice-to-text.
  * Works in Chrome, Edge, Safari (not Firefox).
- *
- * When user clicks mic button:
- * 1. Browser asks for microphone permission
- * 2. Speech recognition starts
- * 3. Recognized text is passed to parent component
  */
 
-import { useState, useEffect, useRef } from 'react'
-import { Mic, MicOff, Loader } from 'lucide-react'
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { Mic, MicOff } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 export default function VoiceInput({ onTranscript, language = 'en' }) {
@@ -19,12 +13,16 @@ export default function VoiceInput({ onTranscript, language = 'en' }) {
   const [isListening, setIsListening] = useState(false)
   const [isSupported, setIsSupported] = useState(false)
   const recognitionRef = useRef(null)
+  const onTranscriptRef = useRef(onTranscript)
 
-  // Language codes for SpeechRecognition API
+  // Keep callback ref up to date without triggering re-creation
+  useEffect(() => {
+    onTranscriptRef.current = onTranscript
+  }, [onTranscript])
+
   const langCodes = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' }
 
   useEffect(() => {
-    // Check if browser supports speech recognition
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
     if (SpeechRecognition) {
       setIsSupported(true)
@@ -36,7 +34,7 @@ export default function VoiceInput({ onTranscript, language = 'en' }) {
 
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript
-        onTranscript(transcript)
+        onTranscriptRef.current(transcript)
         setIsListening(false)
       }
 
@@ -46,51 +44,46 @@ export default function VoiceInput({ onTranscript, language = 'en' }) {
       recognitionRef.current = recognition
     }
 
-    return () => recognitionRef.current?.stop()
+    return () => {
+      try { recognitionRef.current?.stop() } catch {}
+    }
   }, [language])
 
-  const toggleVoice = () => {
+  const toggleVoice = useCallback(() => {
     if (!isSupported) {
       alert('Voice input not supported in this browser. Please use Chrome.')
       return
     }
 
     if (isListening) {
-      recognitionRef.current?.stop()
+      try { recognitionRef.current?.stop() } catch {}
       setIsListening(false)
     } else {
       recognitionRef.current.lang = langCodes[language] || 'en-IN'
-      recognitionRef.current.start()
-      setIsListening(true)
+      try {
+        recognitionRef.current.start()
+        setIsListening(true)
+      } catch {
+        setIsListening(false)
+      }
     }
-  }
+  }, [isSupported, isListening, language])
 
-  if (!isSupported) {
-    return null  // Don't show button if not supported
-  }
+  if (!isSupported) return null
 
   return (
     <button
       type="button"
       onClick={toggleVoice}
-      className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all ${
+      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all text-sm ${
         isListening
           ? 'bg-red-500 text-white animate-pulse'
           : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
       }`}
       title={isListening ? t('chatbot.voice_stop') : t('chatbot.voice_start')}
     >
-      {isListening ? (
-        <>
-          <MicOff className="w-4 h-4" />
-          <span className="text-sm">{t('chatbot.voice_stop')}</span>
-        </>
-      ) : (
-        <>
-          <Mic className="w-4 h-4" />
-          <span className="text-sm">{t('chatbot.voice_start')}</span>
-        </>
-      )}
+      {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+      <span className="hidden sm:inline">{isListening ? t('chatbot.voice_stop') : t('chatbot.voice_start')}</span>
     </button>
   )
 }

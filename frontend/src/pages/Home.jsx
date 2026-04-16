@@ -50,7 +50,7 @@ export default function Home() {
               className="border-2 border-white text-white font-bold px-8 py-3 rounded-xl hover:bg-krishi-600 transition flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-5 h-5" />
-              Ask AI Assistant
+              {t('home.hero_chat') || 'Ask AI Assistant'}
             </Link>
           </div>
         </div>

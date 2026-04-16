@@ -1,5 +1,8 @@
 # ── Java / Maven ──
 backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
 *.class
 *.jar
 *.war
@@ -10,15 +13,21 @@ frontend/node_modules/
 frontend/dist/
 
 # ── Python ──
+.venv/
+venv/
 ml-service/venv/
 ml-service/__pycache__/
 ml-service/**/__pycache__/
+**/__pycache__/
 *.pyc
 *.pyo
 
 # ── ML Models (regenerated via training) ──
 ml-service/saved_models/*.pkl
 ml-service/saved_models/metadata.json
+
+# ── ChromaDB (RAG vector store) ──
+ml-service/chroma_data/
 
 # ── Logs ──
 logs/

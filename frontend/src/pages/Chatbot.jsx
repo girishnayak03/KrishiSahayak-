@@ -104,7 +104,7 @@ export default function Chatbot() {
           {t('chatbot.title')}
         </h1>
         <p className="text-gray-600 mt-1">{t('chatbot.subtitle')}</p>
-        <p className="text-xs text-krishi-600 mt-1">Powered by Gemini 1.5 Flash AI</p>
+        <p className="text-xs text-krishi-600 mt-1">Powered by Gemini 2.5 Flash AI</p>
       </div>
 
       {/* Chat Window */}

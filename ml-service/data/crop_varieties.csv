@@ -1,0 +1,80 @@
+crop,variety,variety_type,min_temp,max_temp,min_rainfall,max_rainfall,min_ph,max_ph,min_N,max_N,min_P,max_P,min_K,max_K,min_humidity,max_humidity,suitable_districts,yield_potential,notes
+Rice,Sahyadri-4 (KRH-4),hybrid,24,35,1200,2500,5.5,7.5,80,150,40,80,40,80,70,95,"Pune,Kolhapur,Satara,Sangli,Ratnagiri",50-55 q/ha,High yield hybrid suited for irrigated conditions with good water availability
+Rice,Indrayani,organic,22,32,1000,2000,5.5,7.0,60,120,30,60,30,60,65,90,"Pune,Satara,Sangli,Kolhapur",30-35 q/ha,Traditional aromatic variety ideal for organic farming in Western Maharashtra
+Rice,Phule Samruddhi,high_yield,24,35,1000,2500,5.5,7.5,80,160,40,90,40,80,70,95,"Pune,Kolhapur,Satara,Nashik,Ahmednagar",55-60 q/ha,Developed by MPKV Rahuri with blast resistance and very high yield
+Rice,Sahbhagi Dhan,drought_resistant,22,38,500,1200,5.0,7.5,40,100,20,50,20,50,50,80,"Aurangabad,Beed,Latur,Osmanabad,Nanded",25-30 q/ha,Drought tolerant variety suitable for rainfed uplands with limited water
+Rice,Ratnagiri-7,region_specific,24,33,2000,4000,4.5,7.0,60,130,30,70,30,70,75,98,"Ratnagiri,Sindhudurg,Raigad,Palghar,Thane",35-40 q/ha,Best for Konkan region with salt tolerance for coastal areas
+Rice,Karjat-7,high_yield,24,34,1500,3000,5.0,7.0,70,140,35,75,35,75,70,95,"Raigad,Thane,Palghar,Ratnagiri",45-50 q/ha,High yield medium duration variety for Konkan lowlands
+Wheat,MACS-6478,hybrid,12,25,300,700,6.0,8.0,80,160,40,80,30,60,40,70,"Pune,Nashik,Ahmednagar,Solapur,Aurangabad",45-50 q/ha,High yield rust resistant variety recommended for Maharashtra irrigated areas
+Wheat,Lokwan,organic,10,28,250,600,6.0,8.0,50,120,30,60,20,50,35,65,"Pune,Nashik,Ahmednagar,Satara,Sangli",25-30 q/ha,Traditional Maharashtrian variety with excellent chapati making quality
+Wheat,NIAW-3170 (Phule Samadhan),high_yield,12,25,350,800,6.0,8.0,90,180,50,90,40,70,40,70,"Pune,Nashik,Ahmednagar,Kolhapur,Solapur",50-55 q/ha,Latest release from MPKV with highest yield potential in irrigated conditions
+Wheat,HD-2987,drought_resistant,15,32,200,500,6.0,8.5,40,100,20,50,20,40,30,60,"Aurangabad,Beed,Latur,Osmanabad,Jalna",30-35 q/ha,Heat and drought tolerant late sowing variety for water-scarce areas
+Wheat,NIAW-917 (Godavari),region_specific,12,26,300,700,6.0,8.0,70,150,35,75,30,60,40,70,"Nashik,Pune,Ahmednagar,Dhule,Jalgaon",40-45 q/ha,Specifically suited for North Maharashtra and Western Maharashtra districts
+Wheat,Phule Uttara,high_yield,10,24,300,650,6.0,7.8,80,150,40,80,35,65,40,65,"Pune,Satara,Sangli,Kolhapur",42-48 q/ha,Semi-dwarf variety with good tillering and grain weight
+Cotton,Ajeet-155 BG-II,hybrid,25,38,500,1000,6.0,8.0,60,140,30,70,30,70,40,75,"Jalgaon,Dhule,Nandurbar,Buldhana,Akola",20-25 q/ha,Bollgard II hybrid with bollworm resistance for irrigated conditions
+Cotton,Suraj (Non-BT),organic,25,35,600,1200,6.0,7.5,40,100,20,50,20,50,45,70,"Wardha,Yavatmal,Nagpur,Chandrapur",12-15 q/ha,Non-GMO desi cotton ideal for organic farming and premium markets
+Cotton,Rashi-773 BG-II,high_yield,26,38,600,1200,6.0,8.5,80,160,40,80,40,80,45,80,"Jalgaon,Dhule,Buldhana,Akola,Amravati",25-30 q/ha,Premium hybrid with excellent boll size for high input irrigated farming
+Cotton,PKV Rajat (Bt),drought_resistant,26,40,400,800,6.0,8.5,40,100,20,50,20,50,30,65,"Nagpur,Wardha,Yavatmal,Amravati,Akola",15-18 q/ha,Developed specifically for Vidarbha dryland conditions with low rainfall
+Cotton,NH-615 (Bt),region_specific,25,38,500,1000,6.5,8.5,60,130,30,70,30,70,40,75,"Aurangabad,Beed,Jalna,Parbhani,Hingoli,Nanded",18-22 q/ha,Suited for Marathwada black cotton soil with medium rainfall
+Cotton,Bunny Bt Cotton,high_yield,26,37,600,1100,6.0,8.0,70,150,35,75,35,75,45,80,"Jalgaon,Dhule,Nashik,Ahmednagar",22-28 q/ha,High yield under irrigated conditions with good fiber quality
+Cotton,RCH 134 BG II,hybrid,25,38,500,1000,6.5,8.5,60,140,30,70,30,70,40,75,"Amravati,Akola,Buldhana,Washim,Yavatmal",20-26 q/ha,Performs well in black soil with moderate nitrogen and medium rainfall
+Sugarcane,CoM-0265,hybrid,20,38,800,2000,6.0,8.0,100,200,50,100,80,150,60,90,"Pune,Kolhapur,Satara,Sangli,Ahmednagar",120-140 t/ha,Most popular variety in Maharashtra with high sugar recovery of 12-13%
+Sugarcane,Co-86032,organic,20,35,700,1800,6.0,7.5,60,150,40,80,60,120,55,85,"Kolhapur,Sangli,Satara,Pune",80-90 t/ha,Suitable for organic farming with good ratoon performance over 3 years
+Sugarcane,CoVSI-9805,high_yield,22,38,900,2500,6.0,8.0,120,250,60,120,100,180,65,95,"Kolhapur,Pune,Satara,Sangli,Solapur",140-160 t/ha,Super high yield early maturing variety for high-input irrigated farming
+Sugarcane,Co-94012,drought_resistant,22,40,500,1200,5.5,8.5,60,130,30,70,50,100,40,75,"Solapur,Aurangabad,Beed,Osmanabad,Latur",70-80 t/ha,Drought tolerant variety suitable for water-scarce areas with drip irrigation
+Sugarcane,VSI-434,region_specific,20,36,700,1800,6.0,8.0,80,180,40,90,70,140,55,90,"Pune,Kolhapur,Satara,Sangli,Solapur",100-120 t/ha,Developed by VSI Pune specifically for Western Maharashtra conditions
+Soybean,MAUS-612,hybrid,22,35,500,1200,5.5,7.5,20,60,30,70,20,50,50,85,"Latur,Nanded,Parbhani,Hingoli,Beed",25-30 q/ha,High yield early maturing variety with good oil content of 20-21%
+Soybean,JS-335,organic,22,33,600,1200,5.5,7.5,15,50,20,60,15,45,50,80,"Nagpur,Amravati,Akola,Wardha,Washim",18-22 q/ha,Most widely grown variety suitable for organic and low-input farming systems
+Soybean,KDS-726 (Phule Sangam),high_yield,23,35,600,1400,5.5,7.5,30,80,40,80,30,60,55,90,"Latur,Nanded,Parbhani,Kolhapur,Pune",30-35 q/ha,Highest yield potential with YMV resistance for irrigated Kharif season
+Soybean,MAUS-71,drought_resistant,24,38,400,900,5.5,8.0,15,50,15,50,15,40,40,70,"Aurangabad,Beed,Latur,Osmanabad,Jalna",15-20 q/ha,Drought tolerant variety suitable for rainfed Marathwada with scanty rainfall
+Soybean,MAUS-158,region_specific,23,36,500,1100,5.5,7.5,20,60,25,65,20,50,45,80,"Nagpur,Amravati,Akola,Wardha,Yavatmal",22-28 q/ha,Recommended specifically for Vidarbha and eastern Marathwada regions
+Jowar,CSH-14,hybrid,25,38,400,900,6.0,8.0,40,100,20,50,20,50,40,75,"Solapur,Pune,Ahmednagar,Aurangabad,Nashik",40-45 q/ha,Kharif hybrid with shoot fly tolerance and good grain quality
+Jowar,Maldandi (M-35-1),organic,18,30,300,700,6.0,8.5,20,60,15,40,15,40,30,60,"Solapur,Pune,Satara,Sangli,Kolhapur",15-20 q/ha,Traditional Rabi variety with excellent grain quality for human consumption
+Jowar,Phule Vasudha,high_yield,18,32,300,800,6.0,8.0,40,100,25,60,20,50,35,70,"Solapur,Pune,Ahmednagar,Satara,Nashik",35-40 q/ha,High yield Rabi variety developed by MPKV with bold grain and good fodder
+Jowar,Phule Revati,drought_resistant,22,40,200,500,5.5,8.5,15,50,10,30,10,30,25,55,"Solapur,Osmanabad,Beed,Latur,Aurangabad",20-25 q/ha,Extremely drought resistant suited for areas with very scanty rainfall
+Jowar,Phule Yashoda,region_specific,20,35,300,700,6.0,8.0,30,80,20,50,15,40,30,65,"Aurangabad,Beed,Osmanabad,Latur,Parbhani",30-35 q/ha,Best suited for Marathwada and Solapur districts with medium rainfall
+Bajra,Shraddha (ICTP-8203),hybrid,28,42,250,700,6.0,8.0,30,80,15,40,15,40,30,65,"Ahmednagar,Nashik,Dhule,Jalgaon,Pune",25-30 q/ha,Iron and zinc biofortified hybrid with good heat tolerance
+Bajra,ICMV-221,organic,26,40,200,600,5.5,8.0,15,50,10,30,10,30,25,55,"Nashik,Dhule,Nandurbar,Jalgaon",15-18 q/ha,Open-pollinated variety good for organic and low-input farming
+Bajra,86M86 (Pioneer),high_yield,28,40,300,800,6.0,8.0,40,100,20,50,20,50,35,70,"Ahmednagar,Nashik,Pune,Jalgaon,Dhule",30-35 q/ha,Highest yield commercial hybrid with excellent uniformity
+Bajra,Dhanshakti,drought_resistant,28,45,150,500,5.5,8.5,10,40,10,25,10,25,20,50,"Nashik,Dhule,Nandurbar,Ahmednagar,Solapur",18-22 q/ha,Highly drought tolerant biofortified variety for arid zones
+Bajra,Phule Mahashakti,region_specific,26,40,200,600,6.0,8.0,20,60,15,35,15,35,25,60,"Nashik,Dhule,Nandurbar,Jalgaon,Ahmednagar",22-25 q/ha,Developed for North Maharashtra dry zones with good grain quality
+Maize,NK-6240,hybrid,22,35,500,1200,5.5,7.5,80,180,40,80,30,60,50,85,"Aurangabad,Nashik,Pune,Jalgaon,Ahmednagar",70-80 q/ha,Single cross hybrid with very high yield potential under good management
+Maize,Rajendra Hybrid-1,organic,22,33,500,1000,5.5,7.5,50,120,30,60,20,50,50,80,"Nashik,Pune,Kolhapur,Satara",35-40 q/ha,Suitable for organic Kharif season with moderate inputs
+Maize,DKC-9108,high_yield,23,35,600,1400,5.5,7.5,100,200,50,100,40,80,55,90,"Aurangabad,Nashik,Pune,Jalgaon,Kolhapur",80-90 q/ha,Highest yield hybrid for irrigated conditions with excellent standability
+Maize,African Tall,drought_resistant,22,40,300,800,5.0,8.0,30,80,15,40,15,40,35,65,"Aurangabad,Beed,Latur,Osmanabad,Nanded",25-30 q/ha,Drought tolerant dual purpose variety for grain and green fodder
+Maize,Phule Maize-3 (HQPM-5),region_specific,22,34,500,1100,5.5,7.5,60,140,30,70,25,55,50,80,"Pune,Nashik,Ahmednagar,Kolhapur,Satara",45-50 q/ha,Quality Protein Maize variety for Maharashtra with high lysine content
+Tur,ICPH-2671,hybrid,25,35,500,1200,6.0,8.0,15,40,30,70,20,50,45,80,"Latur,Nanded,Parbhani,Hingoli,Aurangabad",25-30 q/ha,World first pigeonpea hybrid with high yield and wilt resistance
+Tur,Vipula (BDN-711),organic,24,34,500,1000,6.0,7.5,10,30,20,50,15,40,40,75,"Pune,Satara,Kolhapur,Sangli",15-18 q/ha,Traditional variety good for organic intercropping with cotton or soybean
+Tur,BDN-716 (Rajeshwari),high_yield,25,36,600,1300,6.0,8.0,20,50,35,80,25,60,50,85,"Latur,Nanded,Parbhani,Beed,Hingoli",20-25 q/ha,Wilt resistant high yield variety with bold grain and good cooking quality
+Tur,BSMR-736,drought_resistant,25,40,350,800,5.5,8.5,10,30,15,40,10,30,30,65,"Aurangabad,Beed,Osmanabad,Solapur,Latur",12-15 q/ha,Short duration variety that escapes terminal drought with early maturity
+Tur,BDN-708 (Digvijay),region_specific,24,36,500,1100,6.0,8.0,15,40,25,60,20,45,40,80,"Aurangabad,Beed,Jalna,Parbhani,Osmanabad",18-22 q/ha,Most popular variety in Marathwada region with good market acceptability
+Gram,Phule Vikram,hybrid,10,25,200,500,6.5,8.0,15,40,30,70,20,50,30,60,"Pune,Ahmednagar,Nashik,Solapur,Satara",22-25 q/ha,Kabuli type with large bold grain commanding high market price
+Gram,Vijay (Chafa),organic,10,25,200,500,6.0,8.0,10,30,20,50,15,40,25,55,"Pune,Satara,Sangli,Kolhapur,Solapur",14-16 q/ha,Traditional Desi variety suitable for organic farming with good dal quality
+Gram,JAKI-9218,high_yield,10,26,250,600,6.0,8.0,20,50,35,80,25,60,30,65,"Latur,Nanded,Parbhani,Beed,Osmanabad",25-28 q/ha,Very high yield wilt resistant variety with excellent seed size
+Gram,Phule Vikrant,drought_resistant,12,28,150,400,6.0,8.5,10,30,15,40,10,30,20,50,"Solapur,Osmanabad,Beed,Aurangabad,Latur",15-18 q/ha,Extra early maturity drought escaping variety for late sown conditions
+Gram,Digvijay (BDNG-797),region_specific,10,25,200,500,6.5,8.5,15,40,25,60,20,45,25,60,"Aurangabad,Beed,Osmanabad,Latur,Parbhani",18-22 q/ha,Recommended for Marathwada black soils with good wilt resistance
+Onion,Arka Kalyan,hybrid,15,30,500,1200,6.0,7.5,80,160,50,100,60,120,50,80,"Nashik,Pune,Ahmednagar,Solapur,Satara",300-350 q/ha,High yield hybrid with good storage quality and uniform bulb size
+Onion,Baswant-780,organic,15,28,500,1000,6.0,7.0,50,120,30,70,40,80,45,75,"Nashik,Pune,Ahmednagar",200-250 q/ha,Traditional Nashik variety with organic certification potential
+Onion,Phule Samarth,high_yield,15,30,600,1400,6.0,7.5,100,200,60,120,80,150,55,85,"Nashik,Pune,Ahmednagar,Solapur,Kolhapur",350-400 q/ha,Highest yield variety from MPKV Rahuri for high-input irrigated farming
+Onion,Agrifound Light Red,drought_resistant,18,35,350,800,5.5,8.0,40,100,25,60,30,70,35,65,"Solapur,Aurangabad,Ahmednagar,Pune",200-250 q/ha,Moisture stress tolerant variety with good keeping quality
+Onion,N-2-4-1 (Nashik Red),region_specific,15,28,500,1200,6.0,7.5,60,140,40,90,50,100,50,80,"Nashik,Pune,Ahmednagar,Jalgaon,Dhule",250-300 q/ha,Standard Nashik export quality onion with deep red color and pungency
+Tomato,Arka Rakshak,hybrid,18,32,500,1200,6.0,7.5,100,200,60,120,80,150,55,85,"Nashik,Pune,Ahmednagar,Kolhapur,Satara",750-800 q/ha,Triple disease resistant hybrid (ToLCV + bacterial wilt + early blight)
+Tomato,Pusa Ruby,organic,18,30,400,1000,6.0,7.0,60,130,40,80,50,100,50,80,"Pune,Nashik,Satara,Kolhapur",300-350 q/ha,Open-pollinated variety good for organic kitchen gardens and local markets
+Tomato,Namdhari-524,high_yield,20,32,600,1500,6.0,7.5,120,250,70,140,100,180,60,90,"Nashik,Pune,Satara,Kolhapur,Ahmednagar",800-1000 q/ha,Very high yield under protected cultivation with excellent fruit quality
+Tomato,Arka Vikas,drought_resistant,22,38,300,800,5.5,8.0,60,130,30,70,40,90,35,70,"Solapur,Aurangabad,Ahmednagar,Pune",350-400 q/ha,Heat tolerant variety suited for summer season open field cultivation
+Tomato,Phule Raja,region_specific,18,32,500,1200,6.0,7.5,80,170,50,100,60,120,50,85,"Pune,Nashik,Ahmednagar,Satara,Kolhapur",500-600 q/ha,Developed specifically for Maharashtra conditions with good shelf life
+Mango,Arka Aruna,hybrid,24,40,600,1500,5.5,7.5,40,100,20,50,40,100,50,80,"Ratnagiri,Sindhudurg,Raigad,Kolhapur,Pune",15-20 t/ha,Regular bearing hybrid with attractive red color and good aroma
+Mango,Alphonso (Hapus),organic,24,36,1000,2500,5.5,7.0,30,80,15,40,30,80,55,85,"Ratnagiri,Sindhudurg,Raigad,Devgad",8-10 t/ha,King of mangoes with Konkan GI tag and premium organic export market
+Mango,Kesar,high_yield,24,42,500,1500,5.5,8.0,50,120,25,60,40,100,45,80,"Aurangabad,Nashik,Jalgaon,Dhule,Pune",12-15 t/ha,High yielding variety excellent for processing into pulp and juice
+Mango,Totapuri,drought_resistant,25,45,400,1000,5.5,8.5,30,80,15,40,30,70,35,70,"Aurangabad,Solapur,Osmanabad,Latur,Beed",15-20 t/ha,Hardy drought tolerant processing grade variety with good fruit size
+Mango,Ratna,region_specific,24,38,800,2000,5.5,7.5,40,100,20,50,35,90,50,85,"Ratnagiri,Sindhudurg,Raigad,Palghar,Thane",10-12 t/ha,Cross of Alphonso x Neelum specifically suited for Konkan region
+Grapes,Crimson Seedless,hybrid,15,35,400,800,6.0,7.5,80,160,50,100,100,200,40,70,"Nashik,Pune,Sangli,Solapur,Ahmednagar",25-30 t/ha,Premium export variety with seedless red berries and excellent shelf life
+Grapes,Bangalore Blue,organic,18,32,500,1200,5.5,7.0,50,100,30,60,60,120,45,75,"Nashik,Pune,Sangli,Satara",15-20 t/ha,Hardy disease resistant variety for organic wine grape production
+Grapes,Thompson Seedless (Tas-A-Ganesh),high_yield,15,35,300,700,6.0,7.5,100,200,60,120,120,250,35,70,"Nashik,Pune,Sangli,Solapur,Ahmednagar",30-35 t/ha,Highest yield seedless variety most common in Nashik wine country
+Grapes,Sharad Seedless,drought_resistant,18,38,250,600,6.0,8.0,60,130,30,70,80,160,30,60,"Solapur,Sangli,Nashik,Ahmednagar",20-25 t/ha,Good performance in water-limited conditions with excellent berry color
+Grapes,Manjari Naveen,region_specific,15,35,400,800,6.0,7.5,70,150,40,90,90,180,40,70,"Nashik,Pune,Sangli,Satara,Ahmednagar",25-30 t/ha,Developed by NRCC Pune specifically for Maharashtra climate conditions
+Orange,Nucellar Nagpur Santra,hybrid,18,38,600,1200,5.5,7.5,60,140,30,70,60,130,45,75,"Nagpur,Amravati,Wardha,Akola,Buldhana",20-25 t/ha,Virus-free seedlings with improved fruit quality and longer orchard life
+Orange,Nagpur Santra (Local),organic,20,36,600,1200,5.5,7.0,40,100,20,50,40,100,45,75,"Nagpur,Amravati,Wardha,Akola",12-15 t/ha,Traditional GI tagged variety ideal for organic certified production
+Orange,Mosambi (Sweet Lime),high_yield,20,40,500,1200,5.5,8.0,60,150,30,80,50,130,40,75,"Nagpur,Aurangabad,Pune,Ahmednagar,Jalgaon",25-30 t/ha,Higher yield citrus alternative with year-round demand in Indian market
+Orange,Kinnow Mandarin,drought_resistant,15,40,400,900,5.5,8.5,40,100,20,50,40,90,30,65,"Nagpur,Amravati,Aurangabad,Jalgaon",15-20 t/ha,More drought tolerant mandarin with excellent juice content and flavor
+Orange,Ambernath Nagpur Santra,region_specific,18,38,600,1200,5.5,7.5,50,120,25,60,50,110,45,75,"Nagpur,Amravati,Wardha,Akola,Yavatmal",18-22 t/ha,Selected specifically for Vidarbha region with improved fruit size

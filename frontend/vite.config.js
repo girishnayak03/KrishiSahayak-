@@ -6,16 +6,25 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      // Proxy /api calls to Spring Boot backend during development
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
       },
-      // Proxy /ml calls to Python ML service
       '/ml': {
         target: 'http://localhost:8000',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/ml/, '/api'),
+      }
+    }
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          charts: ['recharts'],
+          i18n: ['i18next', 'react-i18next'],
+        }
       }
     }
   }

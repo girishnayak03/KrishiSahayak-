@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext'
+import { useToast } from '../components/Toast'
 import { Loader, Sprout } from 'lucide-react'
 
 export default function Login() {
   const { t } = useTranslation()
   const { login } = useAuth()
   const navigate = useNavigate()
+  const { showToast } = useToast()
   const [form, setForm] = useState({ email: '', password: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -18,9 +20,12 @@ export default function Login() {
     setError('')
     try {
       await login(form.email, form.password)
+      showToast(t('auth.login_success') || 'Login successful!', 'success')
       navigate('/dashboard')
     } catch (err) {
-      setError(err.response?.data?.message || 'Invalid email or password')
+      const msg = err.response?.data?.error || err.response?.data?.message || 'Invalid email or password'
+      setError(msg)
+      showToast(msg, 'error')
     } finally {
       setLoading(false)
     }

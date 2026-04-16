@@ -22,29 +22,27 @@ if "%GEMINI_API_KEY%"=="" (
 )
 
 if "%GEMINI_API_KEY%"=="" (
-    echo ERROR: GEMINI_API_KEY is not set!
-    echo   1. Get a free key: https://aistudio.google.com/app/apikey
-    echo   2. Then run:
-    echo      set GEMINI_API_KEY=your-key-here
-    echo      start.bat
+    echo   NOTE: GEMINI_API_KEY not set. Chatbot will run in OFFLINE mode.
+    echo   To enable AI chatbot, get a key from: https://aistudio.google.com/app/apikey
     echo.
-    echo   Or add it to your .env file:
-    echo      echo GEMINI_API_KEY=your-key-here ^> .env
-    pause
-    exit /b 1
 )
 
-:: ── Check PostgreSQL ─────────────────────────────────────────
-echo Checking PostgreSQL...
-psql -U krishiuser -d krishisahayak -c "SELECT 1" >nul 2>&1
+:: ── Check PostgreSQL 15 (port 5433) ─────────────────────────
+echo Checking PostgreSQL 15...
+set "PSQL=psql"
+if exist "C:\Program Files\PostgreSQL\15\bin\psql.exe" (
+    set "PSQL=C:\Program Files\PostgreSQL\15\bin\psql.exe"
+)
+"%PSQL%" -U krishiuser -d krishisahayak -p 5433 -c "SELECT 1" >nul 2>&1
 if errorlevel 1 (
     echo.
-    echo ERROR: PostgreSQL is not running or database not set up.
+    echo ERROR: PostgreSQL 15 is not running or database not set up.
     echo   Run setup-db.bat first to create the database.
+    echo   Make sure PostgreSQL 15 service is running on port 5433.
     pause
     exit /b 1
 )
-echo   PostgreSQL is ready!
+echo   PostgreSQL 15 is ready!
 
 :: ── Start ML Service ─────────────────────────────────────────
 echo.

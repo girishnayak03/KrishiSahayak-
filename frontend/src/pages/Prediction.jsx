@@ -1,12 +1,12 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Loader, FlaskConical, CloudRain, MapPin } from 'lucide-react'
+import { Loader, FlaskConical, CloudRain, MapPin, Locate, Cloud, Wind, Thermometer } from 'lucide-react'
 import CropCard from '../components/CropCard'
 import ImageUpload from '../components/ImageUpload'
-import { predictionApi } from '../utils/api'
+import { useToast } from '../components/Toast'
+import { predictionApi, weatherApi } from '../utils/api'
 
-// ── Defined OUTSIDE component so React doesn't remount on every render ──
-const InputField = ({ name, label, min, max, step = '0.1', placeholder, value, onChange }) => (
+const InputField = ({ name, label, min, max, step = '0.1', placeholder, value, onChange, disabled }) => (
   <div>
     <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
     <input
@@ -17,7 +17,8 @@ const InputField = ({ name, label, min, max, step = '0.1', placeholder, value, o
       min={min} max={max} step={step}
       placeholder={placeholder || `${min} - ${max}`}
       required
-      className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-krishi-500 focus:border-transparent"
+      disabled={disabled}
+      className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-krishi-500 focus:border-transparent disabled:bg-gray-100 disabled:text-gray-500"
     />
   </div>
 )
@@ -40,6 +41,11 @@ export default function Prediction() {
   const [loading, setLoading] = useState(false)
   const [results, setResults] = useState(null)
   const [error, setError] = useState('')
+  const [weatherData, setWeatherData] = useState(null)
+  const [weatherLoading, setWeatherLoading] = useState(false)
+  const [locationLoading, setLocationLoading] = useState(false)
+  const [locationError, setLocationError] = useState('')
+  const { showToast } = useToast()
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -56,6 +62,76 @@ export default function Prediction() {
     }))
   }
 
+  // Fetch weather when district changes
+  const fetchWeatherForDistrict = async (district) => {
+    if (!district) return
+    setWeatherLoading(true)
+    try {
+      const res = await weatherApi.getByDistrict(district)
+      const w = res.data
+      setWeatherData(w)
+      setForm(prev => ({
+        ...prev,
+        temperature: w.temperature?.toString() || prev.temperature,
+        humidity: w.humidity?.toString() || prev.humidity,
+        rainfall: w.rainfall?.toString() || prev.rainfall,
+      }))
+    } catch {
+      // Silent fail - user can enter manually
+    } finally {
+      setWeatherLoading(false)
+    }
+  }
+
+  // Auto-fetch weather when district is selected
+  useEffect(() => {
+    if (form.district) {
+      fetchWeatherForDistrict(form.district)
+    }
+  }, [form.district])
+
+  // GPS Location Detection
+  const detectLocation = () => {
+    if (!navigator.geolocation) {
+      setLocationError(t('predict.location_unsupported') || 'Geolocation not supported by your browser')
+      return
+    }
+
+    setLocationLoading(true)
+    setLocationError('')
+
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        try {
+          const { latitude, longitude } = position.coords
+          const res = await weatherApi.getByCoords(latitude, longitude)
+          const w = res.data
+          setWeatherData(w)
+          setForm(prev => ({
+            ...prev,
+            district: w.district || prev.district,
+            temperature: w.temperature?.toString() || prev.temperature,
+            humidity: w.humidity?.toString() || prev.humidity,
+            rainfall: w.rainfall?.toString() || prev.rainfall,
+          }))
+        } catch {
+          setLocationError(t('predict.location_weather_fail') || 'Could not fetch weather for your location')
+        } finally {
+          setLocationLoading(false)
+        }
+      },
+      (err) => {
+        setLocationLoading(false)
+        if (err.code === 1) {
+          setLocationError(t('predict.location_denied') || 'Location permission denied. Please select district manually.')
+        } else {
+          setLocationError(t('predict.location_fail') || 'Could not detect location. Please select district manually.')
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    )
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
@@ -67,15 +143,18 @@ export default function Prediction() {
         N: parseFloat(form.N),
         P: parseFloat(form.P),
         K: parseFloat(form.K),
-        ph: parseFloat(form.pH),
+        pH: parseFloat(form.pH),
         temperature: parseFloat(form.temperature),
         humidity: parseFloat(form.humidity),
         rainfall: parseFloat(form.rainfall),
         district: form.district,
       })
       setResults(response.data)
+      showToast(t('predict.success') || 'Crop recommendations ready!', 'success')
     } catch (err) {
-      setError(err.response?.data?.detail || 'Failed to get recommendations. Please try again.')
+      const msg = err.response?.data?.error || err.response?.data?.detail || t('predict.error_generic') || 'Failed to get recommendations. Please try again.'
+      setError(msg)
+      showToast(msg, 'error')
     } finally {
       setLoading(false)
     }
@@ -91,6 +170,55 @@ export default function Prediction() {
       <div className="grid md:grid-cols-2 gap-8">
         {/* Form */}
         <div className="bg-white rounded-2xl shadow-lg p-6">
+          {/* Location Detection */}
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={detectLocation}
+              disabled={locationLoading}
+              className="w-full flex items-center justify-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 font-medium py-2.5 rounded-xl hover:bg-blue-100 disabled:opacity-50 transition"
+            >
+              {locationLoading ? (
+                <><Loader className="w-4 h-4 animate-spin" /> {t('predict.detecting_location') || 'Detecting location...'}</>
+              ) : (
+                <><Locate className="w-4 h-4" /> {t('predict.detect_location') || 'Detect My Location & Weather'}</>
+              )}
+            </button>
+            {locationError && (
+              <p className="text-xs text-red-600 mt-1 text-center">{locationError}</p>
+            )}
+          </div>
+
+          {/* Weather Card */}
+          {weatherData && (
+            <div className="mb-4 bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-200 rounded-xl p-3">
+              <div className="flex items-center gap-2 mb-2">
+                <Cloud className="w-4 h-4 text-blue-600" />
+                <span className="text-sm font-semibold text-blue-800">
+                  {t('predict.current_weather') || 'Current Weather'} — {weatherData.district}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div>
+                  <Thermometer className="w-3.5 h-3.5 text-red-500 mx-auto" />
+                  <p className="text-xs text-gray-500">{t('predict.temperature')}</p>
+                  <p className="text-sm font-bold text-gray-800">{weatherData.temperature}°C</p>
+                </div>
+                <div>
+                  <CloudRain className="w-3.5 h-3.5 text-blue-500 mx-auto" />
+                  <p className="text-xs text-gray-500">{t('predict.humidity')}</p>
+                  <p className="text-sm font-bold text-gray-800">{weatherData.humidity}%</p>
+                </div>
+                <div>
+                  <Wind className="w-3.5 h-3.5 text-gray-500 mx-auto" />
+                  <p className="text-xs text-gray-500">{t('predict.wind') || 'Wind'}</p>
+                  <p className="text-sm font-bold text-gray-800">{weatherData.wind_speed} km/h</p>
+                </div>
+              </div>
+              <p className="text-xs text-center text-blue-600 mt-1">{weatherData.weather_description}</p>
+            </div>
+          )}
+
           {/* Soil Image Upload */}
           <div className="mb-6">
             <ImageUpload onExtracted={handleOcrExtracted} />
@@ -118,12 +246,18 @@ export default function Prediction() {
               <h2 className="text-lg font-semibold text-gray-700 mb-3 flex items-center gap-2">
                 <CloudRain className="w-5 h-5 text-blue-500" />
                 {t('predict.climate_section')}
+                {weatherLoading && <Loader className="w-4 h-4 animate-spin text-blue-400" />}
               </h2>
               <div className="grid grid-cols-3 gap-3">
                 <InputField name="temperature" label={t('predict.temperature')} min="5" max="50" value={form.temperature} onChange={handleChange} />
                 <InputField name="humidity" label={t('predict.humidity')} min="10" max="100" value={form.humidity} onChange={handleChange} />
                 <InputField name="rainfall" label={t('predict.rainfall')} min="50" max="5000" step="10" value={form.rainfall} onChange={handleChange} />
               </div>
+              {weatherData && (
+                <p className="text-xs text-blue-600 mt-1">
+                  {t('predict.weather_auto') || 'Climate data auto-filled from current weather. You can adjust values.'}
+                </p>
+              )}
             </div>
 
             {/* District */}
@@ -155,7 +289,7 @@ export default function Prediction() {
               {loading ? (
                 <><Loader className="w-5 h-5 animate-spin" /> {t('predict.loading')}</>
               ) : (
-                <>🌱 {t('predict.submit')}</>
+                <>{t('predict.submit')}</>
               )}
             </button>
           </form>
@@ -172,10 +306,10 @@ export default function Prediction() {
           {results ? (
             <div className="animate-slide-up">
               <h2 className="text-xl font-bold text-gray-800 mb-4">
-                🏆 {t('predict.results_title')} — {results.district}
+                {t('predict.results_title')} — {results.district}
               </h2>
               <div className="space-y-4">
-                {results.predictions.map((crop, i) => (
+                {results.predictions?.map((crop, i) => (
                   <CropCard key={crop.crop} crop={crop} rank={i + 1} />
                 ))}
               </div>
@@ -183,8 +317,8 @@ export default function Prediction() {
           ) : (
             <div className="flex flex-col items-center justify-center h-full text-gray-400 py-20">
               <span className="text-6xl mb-4">🌿</span>
-              <p className="text-lg">Fill the form to get crop recommendations</p>
-              <p className="text-sm mt-2">Enter soil data from your Soil Health Card</p>
+              <p className="text-lg">{t('predict.empty_title') || 'Fill the form to get crop recommendations'}</p>
+              <p className="text-sm mt-2">{t('predict.empty_subtitle') || 'Enter soil data from your Soil Health Card'}</p>
             </div>
           )}
         </div>
